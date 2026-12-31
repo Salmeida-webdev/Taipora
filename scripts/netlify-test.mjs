@@ -29,5 +29,6 @@ assert.equal(db.prepare('SELECT count(*) AS n FROM conversion_events').get().n,1
 const preflight=await events.fetch(new Request(cfUrl,{method:'OPTIONS',headers:{origin:'https://taipora.netlify.app'}}),env);
 assert.equal(preflight.status,204);
 assert.equal(preflight.headers.get('access-control-allow-origin'),'https://taipora.netlify.app');
+assert.equal(preflight.headers.get('access-control-allow-credentials'),'true');
 globalThis.fetch=realFetch;
 console.log('Netlify SSR, CSP, CDN assets, Cloudflare CORS and D1 adapter passed.');

@@ -1,11 +1,11 @@
 const allowedOrigins=new Set(['https://taipora.netlify.app','https://taiporalmx.netlify.app']);
 const events=new Set(['brief_started','brief_completed','project_view','tour_started','contact_view']);
-const json=(data,status=200,origin='')=>Response.json(data,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff',...(allowedOrigins.has(origin)?{'access-control-allow-origin':origin,'vary':'Origin'}:{})}});
+const json=(data,status=200,origin='')=>Response.json(data,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff',...(allowedOrigins.has(origin)?{'access-control-allow-origin':origin,'access-control-allow-credentials':'true','vary':'Origin'}:{})}});
 export default {
  async fetch(request,env){
   const url=new URL(request.url),origin=request.headers.get('origin')||'';
   const respond=(data,status=200)=>json(data,status,origin);
-  if(request.method==='OPTIONS'&&url.pathname==='/api/events'&&allowedOrigins.has(origin))return new Response(null,{status:204,headers:{'access-control-allow-origin':origin,'access-control-allow-methods':'POST','access-control-allow-headers':'content-type','access-control-max-age':'600','vary':'Origin'}});
+  if(request.method==='OPTIONS'&&url.pathname==='/api/events'&&allowedOrigins.has(origin))return new Response(null,{status:204,headers:{'access-control-allow-origin':origin,'access-control-allow-credentials':'true','access-control-allow-methods':'POST','access-control-allow-headers':'content-type','access-control-max-age':'600','vary':'Origin'}});
   if(url.pathname!=='/api/events')return respond({error:'Not found'},404);
   if(request.method!=='POST')return respond({error:'Method not allowed'},405);
   if(!allowedOrigins.has(request.headers.get('origin')))return respond({error:'Origin rejected'},403);
