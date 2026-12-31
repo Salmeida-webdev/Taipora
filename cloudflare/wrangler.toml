@@ -1,0 +1,15 @@
+name = "taipora-events"
+main = "events.js"
+compatibility_date = "2026-12-31"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "taipora"
+database_id = "fedffe7a-36ee-4362-8042-794ec37af483"
+migrations_dir = "../drizzle"
+
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "8241927"
+simple = { limit = 120, period = 60 }

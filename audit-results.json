@@ -1,0 +1,42 @@
+{
+  "/": {
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "LCP": 625.092,
+    "CLS": 0.0016915890701412399,
+    "metrics": {
+      "first-contentful-paint": 385.092,
+      "speed-index": 565.1391349001747,
+      "total-blocking-time": 21.954000000000008,
+      "interactive": 646.6963000000001
+    }
+  },
+  "/projetos/casa-itu": {
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "LCP": 587.7556,
+    "CLS": 0.0002535043261174378,
+    "metrics": {
+      "first-contentful-paint": 307.7556,
+      "speed-index": 307.7556,
+      "total-blocking-time": 0,
+      "interactive": 607.7556
+    }
+  },
+  "axe /": [],
+  "axe /projetos/casa-itu": [],
+  "axe /planta": [],
+  "axe /briefing": [],
+  "axe /materiais": [],
+  "axe /contato": [],
+  "axe /visitas": [],
+  "axe /visita/cafe-oliva": []
+}

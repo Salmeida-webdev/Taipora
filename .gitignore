@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.generated/
+.wrangler/
+*.log
+dist-netlify/
+.netlify/
+.env
+.env.*
+!.env.example
+
+# Assets are restored from the versioned archive during build.
+assets/
